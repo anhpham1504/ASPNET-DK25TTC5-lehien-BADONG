@@ -14,7 +14,7 @@
                 <p class="eyebrow">@Selected.Category · @Selected.VerificationStatus</p>
                 <h2 id="lightbox-title">@Selected.Caption</h2>
                 <p>@Selected.Alt</p>
-                <p class="source-note"><strong>Vị trí ảnh:</strong> @Selected.ActualLocation</p>
+                <p class="source-note"><strong>@(Selected.VerificationStatus == "VERIFIED_SUBJECT" ? "Ảnh minh họa · Vị trí nguồn:" : "Vị trí ảnh:")</strong> @Selected.ActualLocation</p>
                 <p class="source-note">@Selected.Author · @Selected.License · <a href="@Selected.SourceUrl" target="_blank" rel="noreferrer">Nguồn ảnh ↗</a></p>
             </div>
         </div>

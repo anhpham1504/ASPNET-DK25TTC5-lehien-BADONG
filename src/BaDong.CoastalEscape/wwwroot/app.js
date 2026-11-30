@@ -63,7 +63,51 @@ function restoreDialogFocus(state, fallbackSelector) {
   }
 }
 
+function focusFragmentTarget(hash, updateHistory = false) {
+  let id;
+  try {
+    id = decodeURIComponent(hash.slice(1));
+  } catch {
+    return false;
+  }
+
+  const target = document.getElementById(id);
+  if (!target?.matches('main#main-content, .guide-article > section[id]')) return false;
+
+  if (updateHistory && window.location.hash !== hash) {
+    const nextUrl = window.location.pathname + window.location.search + hash;
+    window.history.pushState(null, '', nextUrl);
+  }
+
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: 'start' });
+  return true;
+}
+
+function applyCurrentFragment() {
+  window.requestAnimationFrame(() => {
+    if (window.location.hash) focusFragmentTarget(window.location.hash);
+  });
+}
+
+document.addEventListener('click', (event) => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+      event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
+
+  const link = event.target.closest('a[data-site-fragment]');
+  if (!link) return;
+
+  const next = new URL(link.href);
+  const current = window.location;
+  if (next.origin !== current.origin || next.pathname !== current.pathname || next.search !== current.search) return;
+
+  if (focusFragmentTarget(next.hash, true)) event.preventDefault();
+}, { capture: true });
+
+window.addEventListener('popstate', applyCurrentFragment);
+
 window.siteUi = {
+  applyCurrentFragment,
   init: function () {
     var header = document.querySelector('.site-header');
     if (!header) return;

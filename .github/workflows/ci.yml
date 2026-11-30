@@ -65,3 +65,44 @@ jobs:
             echo "| Native runtime WASM bytes | ${runtime_wasm_bytes} |"
             echo "| Native runtime WASM Brotli bytes | ${runtime_brotli_bytes} |"
           } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Upload Release files for browser tests
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-release
+          path: publish/wwwroot/
+          retention-days: 1
+          if-no-files-found: error
+
+  browser:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Read the native Release artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: browser-release
+          path: publish/wwwroot
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install the pinned browser tools
+        working-directory: tests
+        run: |
+          npm ci --ignore-scripts
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npx --no-install playwright install chromium
+      - name: Run browser regressions
+        run: node tests/browser-regressions.cjs publish/wwwroot artifacts/browser-regressions
+      - name: Upload browser failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-failures
+          path: artifacts/browser-regressions/
+          retention-days: 7
+          if-no-files-found: ignore

@@ -9,7 +9,7 @@
     }
     else
     {
-        <div class="destination-card__image"><img src="@Destination.Thumbnail" srcset="@SourceSet" sizes="(max-width: 560px) calc(100vw - 32px), (max-width: 820px) 50vw, 33vw" alt="@Destination.ImageAlt" loading="lazy" decoding="async" width="1000" height="690" /></div>
+        <div class="destination-card__image"><img src="@Destination.Thumbnail" srcset="@SourceSet" sizes="(max-width: 560px) calc(100vw - 32px), (max-width: 820px) 50vw, 33vw" alt="@Destination.ImageAlt" loading="lazy" decoding="async" width="1000" height="690" />@if (Destination.ImageVerificationStatus == "VERIFIED_SUBJECT") { <span class="image-credit">Ảnh minh họa · @Destination.ImageLocation</span> }</div>
     }
     <div class="destination-card__body"><span class="card-tag">@CategoryLabel(Destination.Category)</span><h3>@Destination.Name</h3><p>@Destination.ShortDescription</p><span class="card-link">Xem câu chuyện <span aria-hidden="true">↗</span></span></div>
 </NavLink>

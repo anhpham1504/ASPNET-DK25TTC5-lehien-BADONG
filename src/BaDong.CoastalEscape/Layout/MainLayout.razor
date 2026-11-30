@@ -1,9 +1,10 @@
 @inherits LayoutComponentBase
 @implements IAsyncDisposable
 @inject IJSRuntime JS
+@inject NavigationManager Navigation
 
 <div class="site-shell" @onkeydown:window="HandleWindowKeydown">
-    <a class="skip-link" href="#main-content">Bỏ qua đến nội dung</a>
+    <a class="skip-link" href="@SkipLinkHref" data-site-fragment>Bỏ qua đến nội dung</a>
     <header class="site-header @(menuOpen ? "menu-is-open" : string.Empty)" aria-label="Điều hướng chính">
         <div class="site-header__inner">
             <NavLink class="brand-mark" href="" Match="NavLinkMatch.All" @onclick="CloseMenu">
@@ -64,6 +65,7 @@
 </div>
 
 @code {
+    private string SkipLinkHref => $"{Navigation.Uri.Split('#', 2)[0]}#main-content";
     private bool menuOpen;
     private bool menuActivationPending;
     private bool menuFocusRestorePending;
