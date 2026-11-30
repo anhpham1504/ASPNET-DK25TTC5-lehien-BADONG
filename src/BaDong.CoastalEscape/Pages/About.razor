@@ -136,11 +136,11 @@
                     <img src="images/locations/ba-dong-casuarina-1600.jpg"
                          srcset="images/locations/ba-dong-casuarina-800.jpg 800w, images/locations/ba-dong-casuarina-1600.jpg 1600w"
                          sizes="(max-width: 820px) 100vw, 33vw"
-                         alt="Rừng phi lao xanh mướt trải dài ven bờ biển chắn gió chắn sóng"
+                         alt="Cây phi lao ở bờ biển Capricorn, Queensland"
                          loading="lazy"
                          decoding="async" />
                     <a class="sensory-card__credit" href="https://commons.wikimedia.org/wiki/File:Casuarina_equesitifolia_tree.jpg" target="_blank" rel="noreferrer">
-                        Wikimedia · CC BY 3.0 ↗
+                        Ảnh minh họa tại Queensland · Ethel Aardvark · CC BY 3.0 ↗
                     </a>
                 </figure>
                 <div class="sensory-card__body">
@@ -156,11 +156,11 @@
                     <img src="images/locations/coastal-life-boats-1600.jpg"
                          srcset="images/locations/coastal-life-boats-800.jpg 800w, images/locations/coastal-life-boats-1600.jpg 1600w"
                          sizes="(max-width: 820px) 100vw, 33vw"
-                         alt="Thuyền thúng truyền thống và ghe đánh bắt cá của ngư dân trên bờ biển"
+                         alt="Những chiếc thuyền thúng đánh cá trên vịnh Mũi Né"
                          loading="lazy"
                          decoding="async" />
                     <a class="sensory-card__credit" href="https://commons.wikimedia.org/wiki/File:Coracle_fishing_boats_in_Vietnam_02.jpg" target="_blank" rel="noreferrer">
-                        Wikimedia · CC BY-SA 2.0 ↗
+                        Ảnh minh họa tại Mũi Né · ray zhouli · CC BY-SA 2.0 ↗
                     </a>
                 </figure>
                 <div class="sensory-card__body">
@@ -238,34 +238,12 @@
         <div class="section-heading">
             <p class="eyebrow">Định hướng thực địa</p>
             <h2>Nhìn Ba Động từ một điểm đứng vừa đủ.</h2>
-            <p>Bản đồ địa hình và tọa độ chính xác tại xã Trường Long Hòa, thị xã Duyên Hải. Kiểm tra cung đường tiếp cận và khoảng cách trước khi xuất phát.</p>
+            <p>Sơ đồ định vị tham khảo tại khu vực Trường Long Hòa, Duyên Hải. Kiểm tra cung đường tiếp cận và khoảng cách trước khi xuất phát.</p>
         </div>
 
         <div class="location-card">
             <!-- MAP SIDE -->
-            <div class="location-card__map" role="img" aria-label="Bản đồ địa hình bờ biển Ba Động và tọa độ thực tế">
-                <div class="map-grid-overlay" aria-hidden="true"></div>
-                <div class="map-compass" aria-hidden="true">
-                    <span class="map-compass__needle">▲</span>
-                    <span>BẮC</span>
-                </div>
-                <div class="map-pin-container" aria-hidden="true">
-                    <div class="map-beacon-ring"></div>
-                    <div class="map-beacon-ring map-beacon-ring--delayed"></div>
-                    <div class="map-pin-marker">
-                        <div class="map-pin-marker__inner"></div>
-                    </div>
-                    <div class="map-pin-tooltip">
-                        <span class="map-pin-tooltip__title">📍 BÃI BIỂN BA ĐỘNG</span>
-                        <span class="map-pin-tooltip__coords">9°40'25" N · 106°34'12" E</span>
-                    </div>
-                </div>
-                <div class="map-hud-bar" aria-hidden="true">
-                    <span>BẢN ĐỒ ĐỊA HÌNH ESRI</span>
-                    <span>── TỈ LỆ 1:50.000 ──</span>
-                    <span>ĐIỆN GIÓ NGOÀI KHƠI ↗</span>
-                </div>
-            </div>
+            <LocationDiagram />
 
             <!-- INFO SIDE -->
             <div>
@@ -320,9 +298,9 @@
 
                 <div class="button-row">
                     <a class="button button--primary" href="@siteInfo.MapUrl" target="_blank" rel="noreferrer">
-                        Mở Google Maps chỉ đường <span aria-hidden="true">↗</span>
+                        Xem địa điểm trên Google Maps <span aria-hidden="true">↗</span>
                     </a>
-                    <NavLink class="button button--ghost" href="cam-nang#di-chuyen">
+                    <NavLink class="button button--outline" href="cam-nang#di-chuyen">
                         Xem cẩm nang di chuyển
                     </NavLink>
                 </div>

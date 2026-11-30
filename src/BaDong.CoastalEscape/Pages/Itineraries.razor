@@ -146,14 +146,34 @@
                                     }
                                 </div>
 
-                                <figure class="timeline-card__figure">
-                                    <img src="@stop.Image"
-                                         alt="@stop.ImageAlt"
-                                         loading="lazy"
-                                         decoding="async"
-                                         width="600"
-                                         height="400" />
-                                </figure>
+                                @if (imageCredits.TryGetValue(stop.Image, out var credit))
+                                {
+                                    <figure class="timeline-card__figure">
+                                        <div class="timeline-card__media">
+                                            <img src="@stop.Image"
+                                                 alt="@stop.ImageAlt"
+                                                 loading="lazy"
+                                                 decoding="async"
+                                                 width="600"
+                                                 height="400" />
+                                        </div>
+                                        <figcaption class="timeline-card__credit">
+                                            @if (credit.VerificationStatus == "VERIFIED_SUBJECT")
+                                            {
+                                                <strong>Ảnh minh họa</strong><text> · </text>
+                                            }
+                                            <span>@credit.Title · @credit.Photographer</span>
+                                            <span class="timeline-card__credit-links">
+                                                <a href="@credit.SourceUrl" target="_blank" rel="noreferrer">Nguồn ảnh</a>
+                                                <a href="@credit.LicenseUrl" target="_blank" rel="noreferrer">@credit.License</a>
+                                            </span>
+                                            @if (!string.IsNullOrWhiteSpace(credit.ModificationNote))
+                                            {
+                                                <span>@credit.ModificationNote</span>
+                                            }
+                                        </figcaption>
+                                    </figure>
+                                }
                             </div>
                         </article>
 
@@ -240,12 +260,19 @@
 @code {
     private readonly IReadOnlyList<Breadcrumbs.BreadcrumbItem> breadcrumbs = [new("Lịch trình")];
     private IReadOnlyList<Itinerary> itineraries = [];
+    private Dictionary<string, ImageManifestEntry> imageCredits = new(StringComparer.Ordinal);
     private string selectedId = string.Empty;
     private Itinerary? selectedItinerary => itineraries.FirstOrDefault(i => i.Id == selectedId) ?? itineraries.FirstOrDefault();
 
     protected override async Task OnInitializedAsync()
     {
-        itineraries = await Content.GetItinerariesAsync();
+        var itineraryTask = Content.GetItinerariesAsync();
+        var manifest = await Content.GetImageManifestAsync();
+        imageCredits = manifest
+            .Where(entry => !string.IsNullOrWhiteSpace(entry.LicenseUrl))
+            .SelectMany(entry => entry.ResponsiveVariants.Prepend(entry.Filename), (entry, path) => (path, entry))
+            .ToDictionary(item => item.path, item => item.entry, StringComparer.Ordinal);
+        itineraries = await itineraryTask;
         selectedId = itineraries.FirstOrDefault()?.Id ?? string.Empty;
     }
 

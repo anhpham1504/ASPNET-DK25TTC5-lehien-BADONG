@@ -1,0 +1,7 @@
+{
+  "name": "ba-dong-browser-regressions",
+  "private": true,
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

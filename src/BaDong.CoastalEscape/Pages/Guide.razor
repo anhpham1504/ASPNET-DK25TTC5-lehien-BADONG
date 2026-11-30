@@ -1,5 +1,7 @@
 @page "/cam-nang"
 @inject ContentService Content
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
 
 <HeadContent>
     <title>Cẩm nang du hành Ba Động · BA ĐỘNG — Coastal Escape</title>
@@ -41,17 +43,17 @@
     <div class="container-wide toc-layout">
         <nav class="toc" aria-label="Mục lục cẩm nang">
             <div class="toc__title">Mục lục cẩm nang</div>
-            <a href="#thoi-diem"><span>🌤️</span> Thời điểm & Mùa biển</a>
-            <a href="#chuan-bi"><span>🎒</span> Hành trang thiết yếu</a>
-            <a href="#di-chuyen"><span>🚗</span> Lộ trình di chuyển</a>
-            <a href="#van-hoa"><span>🛕</span> Văn hóa & Ứng xử</a>
-            <a href="#gia-dinh"><span>👨‍👩‍👧‍👦</span> Đi cùng gia đình</a>
-            <a href="#faq"><span>❓</span> Hỏi đáp thường gặp</a>
+            <a href="@SectionHref("thoi-diem")" data-site-fragment><span>🌤️</span> Thời điểm & Mùa biển</a>
+            <a href="@SectionHref("chuan-bi")" data-site-fragment><span>🎒</span> Hành trang thiết yếu</a>
+            <a href="@SectionHref("di-chuyen")" data-site-fragment><span>🚗</span> Lộ trình di chuyển</a>
+            <a href="@SectionHref("van-hoa")" data-site-fragment><span>🛕</span> Văn hóa & Ứng xử</a>
+            <a href="@SectionHref("gia-dinh")" data-site-fragment><span>👨‍👩‍👧‍👦</span> Đi cùng gia đình</a>
+            <a href="@SectionHref("faq")" data-site-fragment><span>❓</span> Hỏi đáp thường gặp</a>
         </nav>
 
         <article class="guide-article">
             <!-- SECTION 1: THỜI ĐIỂM -->
-            <section id="thoi-diem">
+            <section id="thoi-diem" tabindex="-1">
                 <p class="eyebrow">Thời gian lý tưởng</p>
                 <h2>Thời điểm & nhịp thời tiết ven biển</h2>
                 <p>Khí hậu vùng duyên hải Trà Vinh mang tính chất nhiệt đới gió mùa biển, nắng ấm quanh năm với hai mùa rõ rệt. Mỗi thời điểm trong năm mang lại một sắc thái và trải nghiệm rất riêng.</p>
@@ -105,7 +107,7 @@
             </section>
 
             <!-- SECTION 2: HÀNH TRANG -->
-            <section id="chuan-bi" style="margin-top: 60px;">
+            <section id="chuan-bi" tabindex="-1" style="margin-top: 60px;">
                 <p class="eyebrow">Chuẩn bị chu đáo</p>
                 <h2>Hành trang thiết yếu cho một chuyến đi gọn nhẹ</h2>
                 <p>Một hành trình biển trọn vẹn bắt đầu từ việc chuẩn bị vừa đủ đồ dùng thiết yếu, ưu tiên sự thoải mái và tinh thần bảo vệ môi trường biển.</p>
@@ -166,7 +168,7 @@
             </section>
 
             <!-- SECTION 3: DI CHUYỂN -->
-            <section id="di-chuyen" style="margin-top: 60px;">
+            <section id="di-chuyen" tabindex="-1" style="margin-top: 60px;">
                 <p class="eyebrow">Đường về duyên hải</p>
                 <h2>Lộ trình & Tuyến đường di chuyển</h2>
                 <p>Bãi biển Ba Động nằm cách trung tâm TP. Trà Vinh khoảng 55 km và cách TP. Hồ Chí Minh khoảng 185 km. Toàn bộ các tuyến đường chính hiện nay đã được trải nhựa êm ái, hai bên rợp bóng cây xanh và hàng dương mát rượi.</p>
@@ -215,7 +217,7 @@
             </section>
 
             <!-- SECTION 4: VĂN HÓA & ỨNG XỬ -->
-            <section id="van-hoa" style="margin-top: 60px;">
+            <section id="van-hoa" tabindex="-1" style="margin-top: 60px;">
                 <p class="eyebrow">Ứng xử có trách nhiệm</p>
                 <h2>Văn hóa bản địa & Điểm chạm tinh tế</h2>
                 <p>Xứ duyên hải Trà Vinh là vùng đất hội tụ nét đẹp văn hóa gắn bó lâu đời giữa ba dân tộc Kinh, Khmer và Hoa. Sự cởi mở, chân thành và tôn trọng lẫn nhau sẽ giúp bạn đón nhận những trải nghiệm giàu cảm xúc nhất.</p>
@@ -239,7 +241,7 @@
             </section>
 
             <!-- SECTION 5: GIA ĐÌNH -->
-            <section id="gia-dinh" style="margin-top: 60px;">
+            <section id="gia-dinh" tabindex="-1" style="margin-top: 60px;">
                 <p class="eyebrow">Trải nghiệm gắn kết</p>
                 <h2>Nếu bạn đi cùng gia đình & trẻ nhỏ</h2>
                 <p>Biển Ba Động có đặc thù là bãi cát phù sa pha sỏi mịn, bãi lài thoai thoải và không có sóng dữ cuồn cuộn, rất thích hợp cho những chuyến nghỉ dưỡng gia đình thảnh thơi.</p>
@@ -255,7 +257,7 @@
             </section>
 
             <!-- SECTION 6: FAQ -->
-            <section id="faq" style="margin-top: 60px;">
+            <section id="faq" tabindex="-1" style="margin-top: 60px;">
                 <p class="eyebrow">Giải đáp thắc mắc</p>
                 <h2>Câu hỏi thường gặp (FAQ)</h2>
                 <p>Những giải đáp ngắn gọn và thiết thực nhất từ cộng đồng du lịch và thông tin địa phương chính thống.</p>
@@ -282,5 +284,12 @@
     private readonly IReadOnlyList<Breadcrumbs.BreadcrumbItem> breadcrumbs = [new("Cẩm nang")];
     private IReadOnlyList<FaqItem> faq = [];
     private readonly IReadOnlyList<string> sourceUrls = ["https://vietnamtourism.gov.vn/", "https://travinh.gov.vn/"];
+    private string SectionHref(string id) => $"{Navigation.Uri.Split('#', 2)[0]}#{id}";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender) await JS.InvokeVoidAsync("siteUi.applyCurrentFragment");
+    }
+
     protected override async Task OnInitializedAsync() => faq = await Content.GetFaqAsync();
 }

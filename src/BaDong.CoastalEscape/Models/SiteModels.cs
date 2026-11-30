@@ -66,6 +66,21 @@ public sealed class GalleryPhoto
     public string VerificationStatus { get; set; } = string.Empty;
 }
 
+public sealed class ImageManifestEntry
+{
+    public string Filename { get; set; } = string.Empty;
+    public List<string> ResponsiveVariants { get; set; } = [];
+    public string Title { get; set; } = string.Empty;
+    public string ActualLocation { get; set; } = string.Empty;
+    public string Photographer { get; set; } = string.Empty;
+    public string SourceUrl { get; set; } = string.Empty;
+    public string License { get; set; } = string.Empty;
+    public string LicenseUrl { get; set; } = string.Empty;
+    public string Attribution { get; set; } = string.Empty;
+    public string ModificationNote { get; set; } = string.Empty;
+    public string VerificationStatus { get; set; } = string.Empty;
+}
+
 public sealed class Itinerary
 {
     public string Id { get; set; } = string.Empty;

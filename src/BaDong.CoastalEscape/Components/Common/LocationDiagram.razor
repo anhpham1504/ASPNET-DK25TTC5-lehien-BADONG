@@ -1,0 +1,28 @@
+<div class="location-card__map" role="img" aria-label="Sơ đồ định vị Biển Ba Động" aria-description="@Description">
+    <div class="map-grid-overlay" aria-hidden="true"></div>
+    <div class="map-compass" aria-hidden="true">
+        <span class="map-compass__needle">▲</span>
+        <span>BẮC</span>
+    </div>
+    <div class="map-pin-container" aria-hidden="true">
+        <div class="map-beacon-ring"></div>
+        <div class="map-beacon-ring map-beacon-ring--delayed"></div>
+        <div class="map-pin-marker">
+            <div class="map-pin-marker__inner"></div>
+        </div>
+        <div class="map-pin-tooltip">
+            <span class="map-pin-tooltip__title">📍 BÃI BIỂN BA ĐỘNG</span>
+            <span class="map-pin-tooltip__coords">@Coordinates</span>
+        </div>
+    </div>
+    <div class="map-hud-bar" aria-hidden="true">
+        <span>SƠ ĐỒ ĐỊNH VỊ</span>
+        <span>KHÔNG THEO TỈ LỆ</span>
+        <span>BIỂN BA ĐỘNG</span>
+    </div>
+</div>
+
+@code {
+    private const string Coordinates = "9°40′25″ N · 106°34′12″ E";
+    private const string Description = "Tọa độ " + Coordinates + ". Sơ đồ minh họa, không theo tỉ lệ.";
+}

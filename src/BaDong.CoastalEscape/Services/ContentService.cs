@@ -13,6 +13,7 @@ public sealed class ContentService(HttpClient httpClient)
     public Task<IReadOnlyList<Destination>> GetDestinationsAsync() => LoadAsync<Destination>("data/destinations.json");
     public Task<IReadOnlyList<Food>> GetFoodsAsync() => LoadAsync<Food>("data/foods.json");
     public Task<IReadOnlyList<GalleryPhoto>> GetGalleryAsync() => LoadAsync<GalleryPhoto>("data/gallery.json");
+    public Task<IReadOnlyList<ImageManifestEntry>> GetImageManifestAsync() => LoadAsync<ImageManifestEntry>("data/image-manifest.json");
     public Task<IReadOnlyList<Itinerary>> GetItinerariesAsync() => LoadAsync<Itinerary>("data/itineraries.json");
     public Task<IReadOnlyList<FaqItem>> GetFaqAsync() => LoadAsync<FaqItem>("data/faq.json");
     public Task<SiteInfo> GetSiteInfoAsync() => LoadObjectAsync("data/site-info.json");
