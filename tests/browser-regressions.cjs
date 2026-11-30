@@ -128,9 +128,11 @@ async function expectFragment(page, route, id) {
   assert.equal(page.url(), origin + route + '#' + id);
   await page.waitForFunction((targetId) => {
     const target = document.getElementById(targetId);
-    const top = target?.getBoundingClientRect().top;
-    const headerBottom = document.querySelector('.site-header').getBoundingClientRect().bottom;
-    return target && document.activeElement === target && top >= headerBottom - 1 && top < innerHeight;
+    const header = document.querySelector('.site-header');
+    if (!target || !header) return false;
+    const top = target.getBoundingClientRect().top;
+    const headerBottom = header.getBoundingClientRect().bottom;
+    return document.activeElement === target && top >= headerBottom - 1 && top < innerHeight;
   }, id, { timeout: 4000 });
 }
 
